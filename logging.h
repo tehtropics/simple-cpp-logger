@@ -106,10 +106,7 @@ inline void Logger::background_thread() {
 
 inline Logger::Logger() {
     try {
-        auto now = LOG_TIME;
-        std::string timestamp = std::format("{:%Y-%m-%d_%H-%M}", now);  // Year-Month-Day_Hour_Minute
-
-        std::string filename = std::format("{}_{}", std::filesystem::read_symlink("/proc/self/exe").filename().string(), timestamp);
+        std::string filename = std::filesystem::read_symlink("/proc/self/exe").filename().string();
         std::string log_path = LOG_PATH;
         std::string full_path = std::format("{}/{}.log", log_path, filename);
 
