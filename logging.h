@@ -2,7 +2,6 @@
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
-#include <shared_mutex>
 #include <stdexcept>
 #include <string>
 #include <filesystem>
@@ -59,7 +58,6 @@ private:
     std::unordered_map<std::thread::id, std::string> threads;
     std::mutex thread_map_mutex;
     std::ofstream log_file;
-    std::mutex log_file_mutex;
     const std::string timestamp() const;
 
     std::queue<std::string> queue;
@@ -137,7 +135,6 @@ inline void Logger::log(std::string level, std::string msg, const char* file, in
         }
         temp_id = threads[thread_id];
     }
-    //size_t new_id = std::hash<std::thread::id>{}(thread_id);
     std::string out = std::format("{} {}: {} - thread ID: {}({}:{})\n", level, timestamp(), msg, temp_id, file, line);
 
     if (console_log)
