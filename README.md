@@ -57,6 +57,20 @@ Define any of the following **before** including the header to override defaults
 #include "logging.h"
 ```
 
+## Performance
+
+Benchmarked on Linux with `-O2 -DNDEBUG`, 10,000 messages per thread:
+
+| Threads | Messages | Time | Throughput |
+|---------|----------|------|------------|
+| 1 | 10,000 | 34ms | 294,117 msg/s |
+| 2 | 20,000 | 50ms | 400,000 msg/s |
+| 4 | 40,000 | 49ms | 816,326 msg/s |
+| 8 | 80,000 | 55ms | 1,454,545 msg/s |
+| 16 | 160,000 | 73ms | 2,191,780 msg/s |
+
+Throughput scales with thread count because calling threads only push to an in-memory queue — all file I/O is handled by a dedicated background thread.
+
 ## Notes
 
 - Force-killing the process (`SIGKILL`, `Ctrl+C`) may cause buffered messages to be lost. Graceful shutdown flushes all pending messages.
